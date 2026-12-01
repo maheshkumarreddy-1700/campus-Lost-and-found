@@ -1,0 +1,14 @@
+{
+  "info": {"name":"Found@Sai API Tests","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable":[{"key":"baseUrl","value":"http://localhost:5000/api"},{"key":"token","value":""},{"key":"itemId","value":""}],
+  "item":[
+    {"name":"1 Register","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"{{baseUrl}}/auth/register","body":{"mode":"raw","raw":"{\n  \"name\": \"Test Student\",\n  \"email\": \"test@saiuniversity.edu.in\",\n  \"password\": \"Password123!\"\n}"}}},
+    {"name":"2 Login","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"{{baseUrl}}/auth/login","body":{"mode":"raw","raw":"{\n  \"email\": \"admin@saiuniversity.edu.in\",\n  \"password\": \"Password123!\"\n}"}}},
+    {"name":"3 List filtered items","request":{"method":"GET","url":"{{baseUrl}}/items?category=Electronics&type=found"}},
+    {"name":"4 Unauthorized item creation","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"{{baseUrl}}/items","body":{"mode":"raw","raw":"{}"}}},
+    {"name":"5 Create item","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/items","body":{"mode":"raw","raw":"{\n  \"name\": \"Blue umbrella\",\n  \"category\": \"Accessories\",\n  \"description\": \"Navy umbrella with wooden handle\",\n  \"location\": \"Library\",\n  \"date\": \"2026-11-20\",\n  \"type\": \"lost\"\n}"}}},
+    {"name":"6 Current user","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/auth/me"}},
+    {"name":"7 User dashboard","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/dashboard"}},
+    {"name":"8 Admin statistics","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/admin/stats"}}
+  ]
+}
